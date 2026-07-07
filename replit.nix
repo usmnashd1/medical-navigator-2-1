@@ -1,0 +1,30 @@
+{ pkgs }: {
+  deps = [
+    pkgs.nodejs_20
+    pkgs.chromium
+    pkgs.python3
+    pkgs.yt-dlp
+    pkgs.ffmpeg
+    pkgs.noto-fonts
+    pkgs.noto-fonts-extra
+    pkgs.nss
+    pkgs.nspr
+    pkgs.atk
+    pkgs.at-spi2-atk
+    pkgs.cups
+    pkgs.dbus
+    pkgs.glib
+    pkgs.gtk3
+    pkgs.pango
+    pkgs.cairo
+    pkgs.xorg.libX11
+    pkgs.xorg.libXcomposite
+    pkgs.xorg.libXdamage
+    pkgs.xorg.libXext
+    pkgs.xorg.libXfixes
+    pkgs.xorg.libXrandr
+    pkgs.xorg.libxcb
+    pkgs.libxkbcommon
+    pkgs.alsa-lib
+  ];
+}

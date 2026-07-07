@@ -1,0 +1,29 @@
+{
+  "name": "medical-navigator-2-1",
+  "version": "2.1.0",
+  "description": "Medical Navigator 2.1: a Replit-safe WhatsApp research assistant with web search, browser extraction, PDFs, screenshots, and YouTube metadata.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && for f in src/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test",
+    "verify": "npm run check && npm test",
+    "postinstall": "echo postinstall-ok"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@hapi/boom": "10.0.1",
+    "@whiskeysockets/baileys": "6.7.22",
+    "cheerio": "1.2.0",
+    "dotenv": "16.6.1",
+    "jszip": "^3.10.1",
+    "link-preview-js": "^3.2.0",
+    "pdf-lib": "1.17.1",
+    "pino": "9.14.0",
+    "puppeteer-core": "24.43.1",
+    "qrcode-terminal": "0.12.0"
+  }
+}

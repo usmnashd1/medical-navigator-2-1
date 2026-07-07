@@ -1,0 +1,13 @@
+node_modules/
+auth/
+cookies.txt
+.local/
+.agents/
+.codex/
+.env
+.env.*
+!.env.example
+*.log
+*.png
+*.zip
+.cache/

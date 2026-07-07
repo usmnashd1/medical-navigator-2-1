@@ -1,0 +1,36 @@
+{
+  "project": "Research Navigator 2.1",
+  "runtime": "Node.js 20 CommonJS",
+  "entrypoint": "index.js",
+  "commands": {
+    "g/search/research": "Google HTML parser plus API/Brave/DuckDuckGo fallbacks",
+    "gp": "render result pages and merge them into one Urdu-capable PDF",
+    "b/bN/b more/b back": "safe readable-page browser",
+    "l/lN": "page link mapping",
+    "s/sN": "full-page screenshot",
+    "yt/ytN/yN/ydN": "YouTube search, metadata, and capped single-video download",
+    "status/reset": "session diagnostics and cleanup"
+  },
+  "important_files": {
+    "src/search.js": "normalized Google CSE, Brave API, and DuckDuckGo search",
+    "src/browser.js": "Puppeteer Core extraction, screenshots, PDF rendering, and Noto Urdu injection",
+    "src/pdfExport.js": "fault-tolerant merged result-page PDFs",
+    "src/youtube.js": "yt-dlp search, metadata, and 1 GiB capped downloads",
+    "src/health.js": "Replit health endpoint and optional self-ping",
+    "src/urlSafety.js": "initial and redirect SSRF controls",
+    "src/linkStore.js": "bounded in-memory per-chat sessions",
+    "test/": "Node test runner safety and parser tests"
+  },
+  "verification": [
+    "npm install",
+    "npm run verify",
+    "npm audit --omit=dev",
+    "npm start"
+  ],
+  "deployment_notes": [
+    "Keep auth/, .env, and node_modules/ out of source control.",
+    "Configure official search API keys when stable provider behavior is required.",
+    "Set PUPPETEER_EXECUTABLE_PATH when Chromium is not discoverable.",
+    "Add authorization and rate limits before exposing the bot publicly."
+  ]
+}

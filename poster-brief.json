@@ -1,0 +1,173 @@
+{
+  "project": {
+    "title": "Medical Navigator 2.1",
+    "subtitle": "WhatsApp-based medical and academic research assistant",
+    "version": "2.1.0",
+    "oneLinePitch": "Search, inspect, capture, export, and organize medical research links directly from WhatsApp.",
+    "description": "Medical Navigator 2.1 is a Replit-ready Node.js 20 WhatsApp research assistant that combines multi-provider web search, safe browser extraction, screenshots, PDF export, link mapping, and YouTube metadata workflows for medical and academic research."
+  },
+  "poster": {
+    "format": "LinkedIn poster or carousel cover",
+    "recommendedAspectRatios": ["1:1", "4:5", "16:9"],
+    "visualStyle": {
+      "tone": "professional, clinical, research-focused, trustworthy",
+      "suggestedPalette": ["deep teal", "clinical blue", "white", "soft gray", "accent green"],
+      "imagery": [
+        "doctor or researcher reviewing medical literature",
+        "WhatsApp chat interface concept",
+        "web search and PDF export icons",
+        "medical navigation or knowledge-map motif"
+      ],
+      "avoid": [
+        "fake medical claims",
+        "patient-identifiable data",
+        "overly flashy crypto-style graphics",
+        "screenshots containing credentials or private chats"
+      ]
+    },
+    "headlineOptions": [
+      "Medical Navigator 2.1",
+      "Medical Research, Directly Inside WhatsApp",
+      "From Search to PDF: A WhatsApp Research Assistant",
+      "A Safer Research Browser for Medical Workflows"
+    ],
+    "taglineOptions": [
+      "Search. Browse. Capture. Export. All from chat.",
+      "A practical research copilot for clinicians, students, and academic workflows.",
+      "Built for fast literature navigation, link review, screenshots, and PDF exports."
+    ]
+  },
+  "coreFeatures": [
+    {
+      "name": "Multi-provider web search",
+      "details": [
+        "Google-style public web result parsing",
+        "Google Custom Search fallback when API credentials are configured",
+        "Brave Search fallback when API credentials are configured",
+        "DuckDuckGo fallback for keyless searching",
+        "Supports general topic searches and website-specific searches"
+      ],
+      "exampleCommands": ["g topic", "g website.com"]
+    },
+    {
+      "name": "Browser-based page extraction",
+      "details": [
+        "Opens pages in a headless browser",
+        "Extracts readable page title, final URL, body text, and page links",
+        "Supports continuing long extracted text in chunks",
+        "Keeps per-chat navigation history for back/previous workflows"
+      ],
+      "exampleCommands": ["b URL", "b1", "b more", "b back"]
+    },
+    {
+      "name": "Link mapping and exploration",
+      "details": [
+        "Maps links from any supported web page",
+        "Stores result links per chat session",
+        "Lets users open numbered links without retyping full URLs",
+        "Useful for navigating journals, institutional pages, guidelines, and article collections"
+      ],
+      "exampleCommands": ["l URL", "l1", "b1"]
+    },
+    {
+      "name": "Screenshot capture",
+      "details": [
+        "Captures full-page browser screenshots",
+        "Works from direct URLs or stored search/link results",
+        "Useful for saving visual evidence, page states, tables, and web layouts"
+      ],
+      "exampleCommands": ["s URL", "s1"]
+    },
+    {
+      "name": "PDF research export",
+      "details": [
+        "Exports saved search result sets into a merged PDF",
+        "Can search a topic and render selected results into one PDF",
+        "Skips blocked or failed pages instead of crashing the workflow",
+        "Uses configurable page, result, and byte limits for deployment stability"
+      ],
+      "exampleCommands": ["gp topic", "gp"]
+    },
+    {
+      "name": "YouTube research metadata",
+      "details": [
+        "Searches YouTube topics through system yt-dlp",
+        "Returns safe video metadata for research workflows",
+        "Supports selecting stored video results",
+        "Supports authorized single-item downloads with a hard-coded 1 GiB cap"
+      ],
+      "exampleCommands": ["yt topic", "yt5 topic", "y1", "yd1", "yd URL"]
+    },
+    {
+      "name": "Temporary per-chat cookies",
+      "details": [
+        "Allows users to provide temporary cookies for sites they are authorized to access",
+        "Cookies are stored only in the in-memory chat session",
+        "Cookie value length and line breaks are validated",
+        "Includes a command to clear temporary cookie state"
+      ],
+      "exampleCommands": ["bcookie name=value", "bcookie clear"]
+    },
+    {
+      "name": "Session controls",
+      "details": [
+        "Per-chat temporary session state",
+        "Reset command clears browser, search, cookie, and YouTube session state",
+        "Status command reports active links, results, PDF readiness, and session limits",
+        "Bounded in-memory session count helps protect runtime memory"
+      ],
+      "exampleCommands": ["status", "reset"]
+    }
+  ],
+  "securityAndSafetyHighlights": [
+    "Blocks non-HTTP and non-HTTPS URLs",
+    "Blocks local and private network destinations",
+    "Rejects URLs containing embedded credentials",
+    "Rechecks top-level redirects for safer browsing",
+    "Keeps AI auto-replies disabled by default",
+    "Does not bypass CAPTCHA or anti-bot protections",
+    "Contains no committed runtime secrets, WhatsApp auth sessions, cookies, or local environment files",
+    "Uses .env.example for configuration documentation without secret values"
+  ],
+  "technicalStack": {
+    "runtime": "Node.js 20+",
+    "platform": "Replit-ready deployment",
+    "messaging": "WhatsApp via Baileys",
+    "browserAutomation": "puppeteer-core with system Chromium",
+    "searchAndParsing": ["cheerio", "Google-style parsing", "Google CSE", "Brave Search", "DuckDuckGo fallback"],
+    "documents": ["pdf-lib", "JSZip"],
+    "videoMetadata": "yt-dlp",
+    "health": "HTTP /health endpoint"
+  },
+  "workflowStory": [
+    "A user sends a research query in WhatsApp.",
+    "Medical Navigator searches public web and optional official search providers.",
+    "The user opens a result, maps links, captures screenshots, or exports pages.",
+    "The bot returns readable text, numbered sources, screenshots, PDFs, or YouTube metadata back in chat.",
+    "The user can reset temporary session state at any time."
+  ],
+  "suggestedPosterSections": [
+    {
+      "title": "Main promise",
+      "copy": "Medical research navigation from WhatsApp: search, browse, capture, and export."
+    },
+    {
+      "title": "Feature strip",
+      "copy": "Web Search | Browser Extraction | Link Mapping | Screenshots | PDF Export | YouTube Metadata"
+    },
+    {
+      "title": "Safety strip",
+      "copy": "Private URL blocking, redirect checks, credential URL rejection, bounded sessions, no committed secrets."
+    },
+    {
+      "title": "Tech strip",
+      "copy": "Node.js 20, Baileys, Puppeteer Core, pdf-lib, yt-dlp, Replit."
+    }
+  ],
+  "linkedinCaption": {
+    "short": "Built Medical Navigator 2.1, a WhatsApp-based medical research assistant that can search, browse, map links, capture screenshots, export PDFs, and retrieve YouTube metadata while keeping runtime secrets and auth state out of source control.",
+    "long": "Medical Navigator 2.1 is a practical WhatsApp research assistant for medical and academic workflows. It supports multi-provider web search, safe browser extraction, link mapping, screenshots, merged PDF export, YouTube metadata, temporary per-chat cookies, session reset controls, and a Replit-ready health endpoint. The project is designed with safety basics in mind: private/local URL blocking, credential URL rejection, redirect checks, bounded sessions, and no committed secrets or auth state.",
+    "hashtags": ["#MedicalAI", "#HealthTech", "#NodeJS", "#WhatsAppBot", "#ResearchTools", "#MedTech", "#Replit"]
+  },
+  "disclaimer": "This project is a research navigation and information retrieval tool. It is not a medical diagnosis system and should not replace clinical judgment, institutional policy, or professional medical advice."
+}
